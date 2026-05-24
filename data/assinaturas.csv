@@ -1,0 +1,7 @@
+id_assinatura,id_usuario,valor_mensal,status
+1,1,49,ativa
+2,2,99,ativa
+3,3,199,ativa
+4,4,99,cancelada
+5,5,49,ativa
+6,6,199,ativa
