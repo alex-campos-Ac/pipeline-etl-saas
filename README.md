@@ -1,9 +1,7 @@
 # Pipeline de ETL e Análise de Métricas de Negócio (SaaS) 🚀
 
 ## 📋 Sobre o Projeto
-Este projeto simula o pipeline de dados de uma empresa de Software as a Service (SaaS).
-O objetivo principal foi construir um processo de ETL (Extração, Tratamento e Carga) automatizado para integrar dados de fontes
-distintas e transformá-los em inteligência de negócios através do cálculo das principais métricas de crescimento e retenção.
+Este projeto simula o pipeline de dados de uma empresa de Software as a Service (SaaS). O objetivo principal foi construir um processo de ETL (Extração, Tratamento e Carga) automatizado para integrar dados de fontes distintas e transformá-los em inteligência de negócios através do cálculo e da análise das principais métricas de crescimento e retenção.
 
 ---
 
@@ -27,16 +25,24 @@ distintas e transformá-los em inteligência de negócios através do cálculo d
 * Estruturação e relacionamento entre as entidades: `usuarios` ➡️ `assinaturas` ➡️ `pagamentos`.
 
 ### 3. Análise Avançada (SQL)
-* Desenvolvimento de queries utilizando **JOINs, Subqueries e Funções de Agregação** para extrair métricas vitais de saúde do negócio,
-tais como:
+* Desenvolvimento de queries utilizando **JOINs, Subqueries e Funções de Agregação** para extrair métricas vitais de saúde do negócio, tais como:
   * **MRR (Receita Recorrente Mensal):** Previsibilidade financeira da plataforma.
   * **ARPU (Receita Média por Usuário):** Ticket médio gasto por cliente ativo.
   * **Churn (Taxa de Cancelamento):** Monitoramento de perda de assinantes.
   * **Retenção:** Análise do tempo de permanência do cliente na base.
 
 ### 4. Visualização de Dados (Power BI)
-* Construção de um Dashboard focado em tomadores de decisão, permitindo o acompanhamento visual da evolução do faturamento e comportamento
-dos planos assinados.
+* Construção de um Dashboard focado em tomadores de decisão, permitindo o acompanhamento visual da evolução do faturamento e comportamento dos planos assinados.
+
+---
+
+## 🧠 Insights de Negócio & Análise de Risco
+Após a consolidação e cruzamento dos dados via SQL, foram identificados pontos críticos sobre a saúde financeira do modelo SaaS avaliado:
+
+* **Retenção:** O negócio possui um risco crítico de estabilidade. Se a empresa não conseguir reter especificamente os clientes *Fernanda Alves* ou *Igor Martins*, a perda de apenas um deles derruba o faturamento em **32%**.
+* **Recorrência:** A receita recorrente (MRR) está altamente centralizada e desequilibrada. O plano **Premium** sustenta o negócio sozinho com **R$ 796** de faturamento (64% do faturamento total de R$ 1.240), gerando total dependência desse pacote de maior ticket (R$ 199), embora as transações estejam distribuídas de forma equilibrada entre os planos (4 pagamentos no Premium, 3 no Basic e 3 no Pro).
+* **Crescimento:** O crescimento está travado pela falta de volume financeiro nos planos de entrada. Os planos **Basic** e **Pro** possuem quase o mesmo número de usuários que o Premium, mas não escalam o faturamento por possuírem tickets muito baixos (R$ 49 e R$ 99).
+* **Churn:** O impacto financeiro do Churn (cancelamento) neste cenário atual é devastador. A perda de um único cliente de ticket alto equivale, financeiramente, à perda de **4 clientes** do plano Basic simultaneamente.
 
 ---
 
@@ -49,5 +55,12 @@ dos planos assinados.
 ---
 
 ## 📊 Visualização do Projeto
-*Insira aqui um print de boa qualidade do seu dashboard final ou das tabelas de métricas geradas no SQL para validação visual rápida
-do recrutador.*
+
+### Análise de Métricas por Usuário e Plano (SQL)
+
+![alt text](image-1.png)
+
+![alt text](image.png)
+
+### Dashboard Executivo (Power BI)
+*Insira aqui um print de boa qualidade do seu dashboard final para validação visual rápida do recrutador.*

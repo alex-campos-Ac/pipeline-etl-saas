@@ -26,7 +26,7 @@ GROUP BY u.plano
 
 
 
-Receita por usuário
+* Receita por usuário
 🔴 PARTE 2 — NEGÓCIO SAAS
 Quantidade de usuários:
 ativos
@@ -66,7 +66,7 @@ ON p.id_assinatura = a.id_assinatura
 GROUP BY u.plano
 
 
-ARPU
+* ARPU
 👉 (receita média por usuário)
 SELECT
 AVG(receita_usuario) AS arpu
@@ -87,29 +87,3 @@ FROM (
     GROUP BY u.nome
 
 ) AS receita_por_usuario 
-
-
-
-
-🔴 PARTE 3 — ANÁLISE
-Existe concentração de receita em poucos usuários?
-Existe plano com poucos usuários mas alta receita?
-Qual risco o negócio possui atualmente?
-
-
-
-🔥 PARTE 4 — INSIGHTS (NÍVEL PORTFÓLIO)
-
-Quero:
-
-dado
-interpretação
-ação
-⚠️ DIFERENCIAL DESSE PROJETO
-
-Agora você precisa começar a pensar como SaaS de verdade:
-
-👉 retenção
-👉 recorrência
-👉 crescimento
-👉 churn
