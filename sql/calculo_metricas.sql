@@ -27,8 +27,22 @@ GROUP BY u.plano
 
 
 * Receita por usuário
-🔴 PARTE 2 — NEGÓCIO SAAS
-Quantidade de usuários:
+SELECT
+u.nome AS usuario,
+SUM(p.valor_pago) AS receita_usuario
+
+FROM usuarios u
+
+JOIN assinaturas a
+ON a.id_usuario = u.id_usuario
+
+JOIN pagamentos p
+ON p.id_assinatura = a.id_assinatura
+
+GROUP BY u.nome
+
+
+*Quantidade de usuários:
 ativos
 cancelados
 
@@ -67,23 +81,14 @@ GROUP BY u.plano
 
 
 * ARPU
-👉 (receita média por usuário)
-SELECT
-AVG(receita_usuario) AS arpu
+SELECT 
+    ROUND(AVG(receita_usuario), 2) AS arpu
 FROM (
-
-    SELECT
-    u.nome AS usuario,
-    SUM(p.valor_pago) AS receita_usuario
-
+    SELECT 
+        u.nome AS usuario,
+        SUM(p.valor_pago) AS receita_usuario
     FROM usuarios u
-
-    JOIN assinaturas a
-    ON a.id_usuario = u.id_usuario
-
-    JOIN pagamentos p
-    ON p.id_assinatura = a.id_assinatura
-
+    JOIN assinaturas a ON a.id_usuario = u.id_usuario
+    JOIN pagamentos p ON p.id_assinatura = a.id_assinatura
     GROUP BY u.nome
-
-) AS receita_por_usuario 
+) AS receita_por_usuario
