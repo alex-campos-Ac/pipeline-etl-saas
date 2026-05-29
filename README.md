@@ -63,8 +63,8 @@ Após a consolidação e cruzamento dos dados via SQL e Power BI, foram identifi
 
 #### Faturamento por Plano
 
-imagens/image-4.png
+![alt text](imagens/image-4.png)
 
 #### Dashboar Executivo
 
-imagens/image-5.png
+![alt text](imagens/image-5.png)
