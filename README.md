@@ -58,15 +58,13 @@ Após a consolidação e cruzamento dos dados via SQL e Power BI, foram identifi
 
 ### Extração de Métricas via SQL
 #### Receita por Usuário
-![Receita por Usuário]
+
 ![alt text](image-3.png)
 
+#### Faturamento por Plano
 
-![Faturamento por Plano]
 ![alt text](image-4.png) 
 
-
-
-![Dashboard Executivo]
+#### Dashboar Executivo
 
 ![alt text](image-5.png)
