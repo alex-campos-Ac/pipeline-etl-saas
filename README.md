@@ -1,70 +1,59 @@
 # Pipeline de ETL e Análise de Métricas de Negócio (SaaS) 🚀
 
 ## 📋 Sobre o Projeto
-Este projeto simula o pipeline de dados de uma empresa de Software as a Service (SaaS). O objetivo principal foi construir um processo de ETL (Extração, Tratamento e Carga) automatizado para integrar dados de fontes distintas e transformá-los em inteligência de negócios através do cálculo e da análise das principais métricas de crescimento e retenção.
 
----
+Este projeto simula o pipeline de dados de uma empresa de Software as a Service (SaaS), com **histórico mensal de 12 meses**. O objetivo foi construir um processo de ETL (Extração, Tratamento e Carga) para integrar dados de usuários, assinaturas e pagamentos, e transformá-los em métricas de negócio calculadas **ao longo do tempo** — não em um único ponto fixo — permitindo análise real de crescimento, receita e retenção.
+
+> **v2 (atual):** versão evoluída de uma primeira análise que usava apenas um snapshot fixo. Nesta versão, a base foi reconstruída com histórico de 12 meses, entradas e cancelamentos distribuídos ao longo do período, permitindo o cálculo real de métricas mensais de churn, MRR e LTV.
 
 ## 🛠️ Tecnologias Utilizadas
-* **Python (Pandas):** Extração, limpeza e normalização dos dados brutos.
-* **SQLite:** Modelagem do banco de dados relacional e execução de queries analíticas.
-* **Google Colab:** Ambiente de desenvolvimento do pipeline.
-* **Power BI:** Criação do dashboard executivo para visualização das métricas.
 
----
+- **Python (Pandas):** geração, extração, limpeza e normalização dos dados brutos.
+- **SQLite:** modelagem do banco de dados relacional e queries analíticas (CTEs, agregações temporais).
+- **Google Colab:** ambiente de desenvolvimento do pipeline.
+- **Power BI (DAX):** modelagem de dados, tabela calendário e medidas de negócio para o dashboard executivo.
 
-## 🏗️ Etapas do Pipeline (Ações Técnicas)
+## 🏗️ Etapas do Pipeline
 
 ### 1. Extração e Tratamento (Python)
-* Identificação e tratamento de valores nulos e duplicados nos dados brutos.
-* Padronização de tipos de dados (conversão de strings para formatos de data e numéricos).
-* Exportação dos dados limpos para tabelas estruturadas no banco relacional.
+- Geração de base sintética com 200 usuários e histórico de 12 meses de assinaturas e pagamentos.
+- Identificação de valores nulos com significado de negócio (ex: `data_cancelamento` nula = cliente ainda ativo — não é dado faltante).
+- Criação de coluna derivada `status` (`ativo` / `cancelado`) para facilitar segmentação.
+- Exportação dos dados limpos para tabelas estruturadas no banco relacional.
 
-### 2. Modelagem de Dados & Ingestão (SQLite)
-* Criação de um banco de dados relacional (`.db`).
-* Estruturação e relacionamento entre as entidades: `usuarios` ➡️ `assinaturas` ➡️ `pagamentos`.
+### 2. Modelagem de Dados (SQLite)
+- Banco relacional (`.db`) com as entidades: `usuarios` → `assinaturas` → `pagamentos`.
 
 ### 3. Análise Avançada (SQL)
-* Desenvolvimento de queries utilizando **JOINs, Subqueries e Funções de Agregação** para extrair métricas vitais de saúde do negócio, tais como:
-  * **MRR (Receita Recorrente Mensal):** Previsibilidade financeira da plataforma.
-  * **ARPU (Receita Média por Usuário):** Ticket médio gasto por cliente ativo.
-  * **Churn (Taxa de Cancelamento):** Monitoramento de perda de assinantes.
-  * **Retenção:** Análise do tempo de permanência do cliente na base.
+Queries com `JOIN`, `GROUP BY`, `strftime` e **CTEs (Common Table Expressions)** para:
+- **MRR mensal:** receita recorrente por mês.
+- **Clientes ativos por mês:** contagem de assinaturas vigentes em cada período.
+- **Churn Rate mensal (%):** cancelamentos do mês / clientes ativos no início do mês.
 
-### 4. Visualização de Dados (Power BI)
-* Construção de um Dashboard focado em tomadores de decisão, permitindo o acompanhamento visual da evolução do faturamento e comportamento dos planos assinados.
-
----
+### 4. Modelagem e Visualização (Power BI / DAX)
+- Tabela `Calendario` dedicada, com coluna de ordenação cronológica (`AnoMesNumero`).
+- Tabela `Medidas` separada dos dados brutos, contendo as fórmulas DAX do modelo.
+- Medidas: `MRR`, `Clientes Ativos`, `Cancelamentos`, `Churn Rate %`, `ARPU`, `LTV`, `MRR Novo`, `MRR Churn`.
 
 ## 📂 Estrutura do Repositório
-* `data/`: Amostras dos arquivos originais utilizados.
-* `notebooks/`: Script Python (`.ipynb`) com o processo completo de ETL.
-* `sql/`: Arquivos `.sql` com as queries analíticas de negócio desenvolvidas.
-* `dashboard/`: Arquivo nativo do Power BI (`.pbix`) e relatório em PDF.
 
----
+- `data/`: amostras dos arquivos gerados (usuários, assinaturas, pagamentos).
+- `notebooks/`: script Python (`.ipynb`) com o processo completo de ETL.
+- `sql/`: queries analíticas de negócio (incluindo CTEs de churn mensal).
+- `dashboard/`: arquivo `.pbix` e relatório em PDF/imagens.
 
-## 🧠 Insights de Negócio & Análise de Risco
-Após a consolidação e cruzamento dos dados via SQL e Power BI, foram identificados pontos críticos sobre a saúde financeira do modelo SaaS avaliado:
+## 🧠 Insights de Negócio
 
-* **👉 Retenção:** O negócio possui um risco crítico de estabilidade. Se a empresa não conseguir reter especificamente os clientes *Fernanda Alves* ou *Igor Martins*, a perda de apenas um deles derruba o faturamento em **32%** de forma imediata.
-* **👉 Recorrência:** A receita recorrente está altamente concentrada e desequilibrada. O plano **Premium** sustenta o faturamento sozinho com **R$ 796** (representando **64%** de toda a receita de R$ 1.240), embora o volume de transações seja bem distribuído entre os planos (4 pagamentos no Premium, 3 no Basic e 3 no Pro).
-* **👉 Crescimento:** O crescimento financeiro está travado pela falta de volume nos planos de entrada. Os planos **Basic** e **Pro** possuem quase a mesma quantidade de clientes que o Premium, mas não escalam a receita por possuírem pacotes com tickets muito mais baixos (R$ 49 e R$ 99, respectivamente).
-* **👉 Churn:** O impacto financeiro do Churn (cancelamento) neste cenário é devastador. Como a base ativa é pequena (6 usuários), a perda de um único cliente de ticket alto equivale, financeiramente, à perda de **4 clientes** do plano Basic simultaneamente.
+- **MRR** cresceu de forma consistente ao longo do período analisado, atingindo pico de aproximadamente R$ 15 mil/mês, refletindo aquisição contínua de novos clientes.
+- **Churn Rate mensal** oscilou entre ~1% e ~9%, com pico identificado em janeiro e tendência de alta a partir de abril — um sinal de alerta que, em um cenário real, indicaria necessidade de investigação sobre retenção.
+- **ARPU** (receita média por usuário ativo) ficou em torno de R$ 659,56.
+- **LTV** (valor total estimado por cliente ao longo do relacionamento) ficou em R$ 729,23 — relativamente próximo do ARPU, o que reflete a taxa de churn elevada definida no cenário simulado.
 
----
+## ⚠️ Nota Metodológica
 
-## 📊 Visualização do Projeto
+Os dados usados são **sintéticos**, gerados via script Python com parâmetros de churn definidos deliberadamente altos (~30% de probabilidade de cancelamento por assinatura), para criar um cenário de risco que gerasse insights de negócio relevantes para discussão. Esse valor é bem acima do churn mensal típico de uma empresa SaaS real (normalmente entre 1% e 2% ao mês) — a escolha foi intencional para exercitar cálculo de métricas de retenção em um cenário de maior instabilidade.
 
-### Extração de Métricas via SQL
-#### Receita por Usuário
+## 📊 Próximos Passos
 
-![alt text](imagens/image-3.png)
-
-#### Faturamento por Plano
-
-![alt text](imagens/image-4.png)
-
-#### Dashboar Executivo
-
-![alt text](imagens/image-5.png)
+- Cohort analysis (retenção por safra de entrada).
+- Segmentação de churn por plano.

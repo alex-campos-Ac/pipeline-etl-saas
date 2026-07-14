@@ -1,28 +1,31 @@
 * Receita total
 SELECT
-SUM (valor_pago) faturamento
+SUM (p.valor) AS faturamento
 
-FROM usuarios u
-JOIN assinaturas a
-ON a.id_usuario = u.id_usuario
+FROm usuarios u
+JOIN assinaturas a 
+ON a.usuario_id = u.usuario_id
 
-JOIN pagamentos p
-ON p.id_assinatura = a.id_assinatura
+
+JOIN pagamentos p 
+ON p.assinatura_id = a.assinatura_id
 
 
 * Receita por plano
 SELECT
-u.plano AS plano,
-SUM (valor_pago) faturamento
+a.plano,
+SUM (p.valor) AS Faturamento
 
-FROM usuarios u
+FROM 
+usuarios u
+
 JOIN assinaturas a
-ON a.id_usuario = u.id_usuario
+ON a.usuario_id = u.usuario_id
 
 JOIN pagamentos p
-ON p.id_assinatura = a.id_assinatura
+ON p.assinatura_id = a.assinatura_id
 
-GROUP BY u.plano
+GROUP BY a.plano
 
 
 
@@ -92,3 +95,16 @@ FROM (
     JOIN pagamentos p ON p.id_assinatura = a.id_assinatura
     GROUP BY u.nome
 ) AS receita_por_usuario
+
+
+* MRR por mês
+SELECT
+    strftime('%Y-%m', data_cancelamento) AS mes,
+    COUNT(*) AS cancelamentos
+FROM assinaturas
+WHERE status = 'Inativo'
+GROUP BY mes
+ORDER BY mes;
+
+
+#churn rate (mês) = cancelamentos no mês / clientes ativos no início do mês
